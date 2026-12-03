@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion as Motion, useScroll, useSpring, useTransform } from "framer-motion";
 import "./Experience.css";
 
 // Internships, oldest first, ending at the "next stop"
@@ -65,10 +65,10 @@ function Experience() {
         <div className="route" ref={routeRef}>
           {/* Dashed track, the solid line that fills as you scroll, and the plane */}
           <div className="route-track" aria-hidden="true">
-            <motion.div className="route-fill" style={{ scaleY: progress }} />
-            <motion.div className="route-plane" style={{ top: planeTop }}>
+            <Motion.div className="route-fill" style={{ scaleY: progress }} />
+            <Motion.div className="route-plane" style={{ top: planeTop }}>
               <PlaneIcon />
-            </motion.div>
+            </Motion.div>
           </div>
 
           <ol className="route-list">

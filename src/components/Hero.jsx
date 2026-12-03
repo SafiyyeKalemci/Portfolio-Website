@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import "./Hero.css";
 import NightSky from "./NightSky";
-import Glider3D, { canUse3D } from "./Glider3D";
+import Glider3D from "./Glider3D";
+import { canUse3D } from "../utils/webgl";
 
 const COMMAND = "whoami";
 
@@ -59,19 +60,24 @@ function Hero({ theme = "night" }) {
   const heroRef = useRef(null);
   useHeroProgress(heroRef);
   const typed = useTyping(COMMAND);
-  // Reveal the text halfway through typing instead of waiting for the end
-  const done = typed.length >= Math.ceil(COMMAND.length / 2);
   const [use3D] = useState(canUse3D);
-  const [glider3DReady, setGlider3DReady] = useState(false);
-  const handleReady = useCallback(() => setGlider3DReady(true), []);
+  // The SVG glider is only a fallback: shown when 3D can't run or fails to load
+  const [glider3DFailed, setGlider3DFailed] = useState(false);
+  const handleReady = useCallback(() => {}, []);
+  const handleError = useCallback(() => setGlider3DFailed(true), []);
   const [canHover] = useState(
     () => typeof window !== "undefined" && window.matchMedia("(hover: hover)").matches
   );
 
   return (
     <section id="hero" className="hero" ref={heroRef}>
-      <NightSky hideGlider={glider3DReady} interactive={canHover && theme === "night"} />
-      {use3D && <Glider3D onReady={handleReady} theme={theme} />}
+      <NightSky
+        hideGlider={use3D && !glider3DFailed}
+        interactive={canHover && theme === "night"}
+      />
+      {use3D && !glider3DFailed && (
+        <Glider3D onReady={handleReady} onError={handleError} theme={theme} />
+      )}
 
       <div className="hero-content container">
         <p className="hero-prompt" aria-label={`~/safiyye $ ${COMMAND}`}>
@@ -81,7 +87,8 @@ function Hero({ theme = "night" }) {
           </span>
         </p>
 
-        <div className={`hero-reveal ${done ? "is-visible" : ""}`}>
+        {/* Fades in with pure CSS as soon as it is drawn — no timers */}
+        <div className="hero-reveal">
           <h1 className="hero-name">Safiyye Kalemci</h1>
           <p className="hero-role">Backend &amp; AI Engineer</p>
           <p className="hero-intro">

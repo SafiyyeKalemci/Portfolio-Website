@@ -1,19 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 
-// WebGL available and the user hasn't asked for reduced motion?
-export function canUse3D() {
-  if (typeof window === "undefined") return false;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-  try {
-    const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
-  } catch {
-    return false;
-  }
-}
-
 // Loads three.js only when needed, so the first paint stays fast
-function Glider3D({ onReady, theme = "night" }) {
+function Glider3D({ onReady, onError, theme = "night" }) {
   const canvasRef = useRef(null);
   const apiRef = useRef(null);
   const themeRef = useRef(theme);
@@ -34,14 +22,15 @@ function Glider3D({ onReady, theme = "night" }) {
         });
       })
       .catch(() => {
-        /* keep the SVG fallback */
+        // three.js failed to load or WebGL broke: show the SVG glider instead
+        if (!cancelled) onError?.();
       });
     return () => {
       cancelled = true;
       apiRef.current?.dispose();
       apiRef.current = null;
     };
-  }, [onReady]);
+  }, [onReady, onError]);
 
   // Recolour lights and clouds when the theme changes
   useEffect(() => {

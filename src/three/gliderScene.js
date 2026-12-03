@@ -353,6 +353,11 @@ export function createGliderScene(canvas, { onFirstFrame, theme = "night" } = {}
   onScroll();
 
   // ---------- Loop ----------
+  // Entrance: the glider approaches from the distance when the page opens
+  // (it never crosses the text on the left)
+  const INTRO_SECONDS = 3.2;
+  const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+
   let last = performance.now();
   let elapsed = 0;
   let raf = 0;
@@ -381,11 +386,17 @@ export function createGliderScene(canvas, { onFirstFrame, theme = "night" } = {}
     pointer.x += (pointer.tx - pointer.x) * 0.04;
     pointer.y += (pointer.ty - pointer.y) * 0.04;
 
+    const intro = easeOutCubic(Math.min(t / INTRO_SECONDS, 1));
+    const away = 1 - intro;
+    const introOffsetX = away * 2;
+    const introOffsetY = away * 1.5;
+    const introOffsetZ = away * -28;
+
     // On scroll the glider climbs away toward the upper right
     holder.position.set(
-      layout.baseX + pointer.x * 0.45 + Math.sin(t * 0.35) * 0.12 + sp * 1.4,
-      layout.baseY + pointer.y * 0.3 + Math.sin(t * 0.8) * 0.16 + sp * 1.5,
-      -sp * 2
+      layout.baseX + pointer.x * 0.45 + Math.sin(t * 0.35) * 0.12 + sp * 1.4 + introOffsetX,
+      layout.baseY + pointer.y * 0.3 + Math.sin(t * 0.8) * 0.16 + sp * 1.5 + introOffsetY,
+      -sp * 2 + introOffsetZ
     );
     // 3/4 view toward the viewer, banking with the cursor
     bank.rotation.set(
@@ -420,7 +431,7 @@ export function createGliderScene(canvas, { onFirstFrame, theme = "night" } = {}
       }
       streakPos[i * 3] = gp.x - 0.5 - d.age * 4 * layout.scale;
       streakPos[i * 3 + 1] = gp.y + d.y * layout.scale - d.age * 0.2;
-      streakPos[i * 3 + 2] = d.z * layout.scale * 0.4;
+      streakPos[i * 3 + 2] = gp.z + d.z * layout.scale * 0.4;
     }
     streakGeo.attributes.position.needsUpdate = true;
 
