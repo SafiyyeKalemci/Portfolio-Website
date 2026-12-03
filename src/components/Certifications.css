@@ -1,111 +1,88 @@
 .certification {
-  padding-top: 15px;
-  padding-bottom:60px;
-  padding-left: 10%;
-  padding-right: 10%;
-  background: #ffffff;
+  padding: 72px 0;
 }
 
-.certification h2 {
-  text-align: center;
-  font-size: 34px;
-  margin-bottom: 50px;
-}
-
-.cert-container {
+.cert-groups {
   display: grid;
-  gap: 25px;
+  gap: 48px;
 }
 
-@media (min-width: 900px) {
-  .cert-container {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* Kart */
-.cert-card {
-  background: #ffffff;
-  padding: 20px;
-  border-radius: 16px;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.07);
-  transition: all 0.3s ease;
-  position: relative;
-}
-
-.cert-card:hover {
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
-}
-
-.cert-card h3 {
-  font-size: 20px;
-  margin: 5px;
-}
-
-.cert-card p {
-  font-size: 15px;
-  color: #555;
-  margin: 5px;
-  line-height: 1.5;
-}
-
-/* Link */
-.cert-card a {
-  position: absolute;
-  right: 20px;
-  bottom: 20px;
-  text-decoration: none;
+.cert-group h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-body);
+  font-size: 14px;
   font-weight: 600;
-  color: #6657eb;
+  letter-spacing: 0.3px;
+  color: var(--text-muted);
 }
 
-/* Animated underline */
-.cert-card a::after {
-  content: "";
-  position: absolute;
-  width: 0%;
-  height: 2px;
-  left: 0;
-  bottom: -4px;
-  background: #6657eb;
-  transition: 0.3s ease;
+.cert-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
 }
 
-.cert-card a:hover::after {
-  width: 100%;
+.cert-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.5fr) 90px 70px;
+  gap: 24px;
+  align-items: center;
+  padding: 18px 12px;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  transition: background-color 0.3s var(--ease);
 }
 
-@media (max-width: 768px) {
-  .certification {
-    padding-left: 5%;
-    padding-right: 5%;
+a.cert-row:hover {
+  background: var(--row-hover);
+}
+
+.cert-name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.cert-issuer {
+  font-size: 14px;
+  color: var(--text-soft);
+}
+
+.cert-date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.cert-view {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color 0.3s var(--ease);
+}
+
+a.cert-row:hover .cert-view {
+  color: var(--lantern-text);
+}
+
+@media (max-width: 800px) {
+  .cert-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 16px;
   }
 
-  .cert-container {
-    display: grid;
-    grid-template-columns: 1fr; 
-    gap: 20px;
+  .cert-name,
+  .cert-issuer,
+  .cert-date {
+    grid-column: 1;
   }
 
-  .cert-card {
-    padding: 15px;
-  }
-
-  .cert-card h3 {
-    font-size: 18px;
-  }
-
-  .cert-card p {
-    font-size: 14px;
-  }
-
-  .cert-card a {
-    position: static; 
-    display: inline-block;
-    margin-top: 10px;
-  }
-
-  .cert-card a::after {
-    bottom: 0;
+  .cert-view {
+    grid-column: 2;
+    grid-row: 1 / span 3;
   }
 }

@@ -1,129 +1,379 @@
 .hero {
-  min-height: 90vh;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
-  background: linear-gradient(135deg, #e3cff8, #b6dcf8);
+  overflow: hidden;
+  isolation: isolate;
 }
 
-.hero-container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 40px;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  gap: 80px;
+/* ---------- Sky background ---------- */
+.night-sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
 }
 
-.hero-text {
-  flex: 1;
-}
-
-.hero-text h1 {
-  font-size: 42px;
-  margin-bottom: 10px;
-}
-
-.hero-text h2 {
-  font-size: 22px;
-  font-weight: 600;
-  color: #6657eb;
-  margin-bottom: 20px;
-}
-
-.hero-text p {
-  font-size: 18px;
-  line-height: 1.6;
-  max-width: 500px;
-  margin-bottom: 30px;
-}
-
-.hero-buttons .btn {
-  padding: 12px 20px;
-  margin-right: 15px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 16px;
-  transition: all 0.3s ease;
-}
-
-.btn.primary {
-  background-color: #6657eb;
-  color: white;
-  border: 1px solid #6657eb;
-}
-
-.btn.primary:hover {
-  background-color: #5746e6;
-  border: 1px solid #5746e6;
-  color: white;
-}
-
-.btn.secondary {
-  border: 1px solid #6657eb;
-  color: #6657eb;
-  background-color: transparent;
-}
-
-.btn.secondary:hover {
-  background-color: #6657eb;
-  color: white;
-}
-
-.hero-image img {
+.night-sky-svg {
   width: 100%;
-  max-width: 350px;
-  height: auto;
-  border-radius: 12px;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  height: 100%;
 }
 
+/* ---------- Scroll parallax (driven by --hero-p, 0 → 1) ---------- */
+/* The sky drifts slower than the page, so it feels far away */
+.night-sky {
+  transform: translateY(calc(var(--hero-p, 0) * 35%));
+  will-change: transform;
+}
+
+/* Text lifts and fades as you leave the hero */
+.hero-content {
+  transform: translateY(calc(var(--hero-p, 0) * -60px));
+  opacity: calc(1 - var(--hero-p, 0) * 1.4);
+}
+
+.hero-scroll,
+.hero-hint {
+  opacity: calc(1 - var(--hero-p, 0) * 4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .night-sky,
+  .hero-content {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.star {
+  animation: twinkle 5s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% { opacity: 0.9; }
+  50% { opacity: 0.25; }
+}
+
+.constellation line {
+  stroke: var(--twilight);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+  opacity: 0.75;
+}
+
+.constellation circle {
+  fill: var(--text);
+}
+
+.cloud-near {
+  animation: drift 26s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from { transform: translateX(-24px); }
+  to { transform: translateX(24px); }
+}
+
+.glider {
+  animation: glide 7s ease-in-out infinite;
+}
+
+@keyframes glide {
+  0%,
+  100% { transform: translate(0, 0); }
+  50% { transform: translate(10px, -14px); }
+}
+
+.firefly {
+  animation: float 6s ease-in-out infinite;
+}
+.firefly.f2 { animation-delay: -2s; animation-duration: 8s; }
+.firefly.f3 { animation-delay: -4s; animation-duration: 7s; }
+
+@keyframes float {
+  0%,
+  100% { transform: translate(0, 0); opacity: 0.9; }
+  50% { transform: translate(-12px, -18px); opacity: 0.35; }
+}
+
+/* Theme switching inside the sky */
+.orb {
+  fill: var(--orb);
+  transition: fill 0.8s var(--ease);
+}
+
+.night-only {
+  opacity: var(--night-opacity);
+  transition: opacity 0.8s var(--ease);
+}
+
+.day-only {
+  opacity: var(--day-opacity);
+  transition: opacity 0.8s var(--ease);
+}
+
+/* ---------- Birds (day sky) ---------- */
+.flock {
+  animation: fly 50s linear infinite;
+}
+
+@keyframes fly {
+  from { transform: translateX(-120px); }
+  to { transform: translateX(1560px); }
+}
+
+.bird-wing {
+  fill: none;
+  stroke: var(--bird);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: flap 0.55s ease-in-out infinite alternate;
+}
+
+/* Flipping the wings vertically reads as a wing beat */
+@keyframes flap {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(-0.45); }
+}
+
+/* No need to animate birds while it's night */
+[data-theme="night"] .birds * {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flock {
+    animation: none;
+    transform: translateX(var(--rest-x));
+  }
+}
+
+.night-sky stop {
+  transition: stop-color 0.8s var(--ease);
+}
+
+/* 3D canvas sits above the sky, below the text */
+.glider-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease);
+}
+
+.glider-canvas.is-ready {
+  opacity: 1;
+}
+
+/* Fade the bottom of the sky (and the rising cloud bank)
+   into the page colour, so there is no hard edge */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 32%;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--bg) 92%);
+}
+
+.svg-flyer {
+  transition: opacity 0.8s var(--ease);
+}
+
+.svg-flyer.is-hidden {
+  opacity: 0;
+}
+
+/* Stars matched near the cursor */
+.matches line {
+  stroke: var(--lantern);
+  stroke-width: 1;
+}
+
+.matches circle {
+  fill: none;
+  stroke: var(--lantern);
+  stroke-width: 1;
+  opacity: 0.8;
+}
+
+.hero-hint {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 28px;
+  margin: 0;
+  max-width: 280px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ---------- Content ---------- */
+.hero-content {
+  width: 100%;
+  padding-top: var(--header-h);
+  padding-bottom: 80px;
+}
+
+.hero-prompt {
+  margin: 0 0 22px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--text-muted);
+  min-height: 1.6em;
+}
+
+.hero-prompt-sign {
+  color: var(--twilight);
+}
+
+.hero-cursor {
+  color: var(--lantern-text);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Name and text fade up after the command is typed */
+.hero-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+}
+
+.hero-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.hero-name {
+  margin: 0;
+  font-size: clamp(48px, 8vw, 88px);
+  line-height: 1;
+  letter-spacing: -1.5px;
+}
+
+.hero-role {
+  margin: 18px 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(22px, 3vw, 30px);
+  color: var(--lantern-text);
+}
+
+.hero-intro {
+  margin: 22px 0 0;
+  max-width: 520px;
+  font-size: 18px;
+  color: var(--text-soft);
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+/* Shared button styles (used in other sections too) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.3s var(--ease), background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--lantern);
+  color: var(--lantern-ink);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 10px 30px rgba(246, 193, 119, 0.25);
+}
+
+.btn-ghost {
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+
+.btn-ghost:hover {
+  border-color: var(--text-soft);
+}
+
+/* ---------- Scroll hint ---------- */
+.hero-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.hero-scroll-line {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(var(--text-muted), transparent);
+  animation: scroll-hint 2.2s var(--ease) infinite;
+  transform-origin: top;
+}
+
+@keyframes scroll-hint {
+  0% { transform: scaleY(0); }
+  50% { transform: scaleY(1); }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+/* ---------- Small screens ---------- */
 @media (max-width: 768px) {
-  .hero {
-    min-height: auto;
-    padding: 60px 0;
-  }
-  .hero-container {
-    flex-direction: column;
-    text-align: center;
-    gap: 40px;
-  }
-  .hero-buttons .btn {
-    font-size: 14px;
+  .hero-content {
+    padding-bottom: 120px;
   }
 
-  .hero-text h1 {
-    font-size: 32px;
-  }
-
-  .hero-text h2 {
-    font-size: 18px;
-  }
-
-  .hero-text p {
+  .hero-intro {
     font-size: 16px;
   }
 
-  .hero-image img {
-    max-width: 230px;
-  }
-}
-
-@media (max-width: 360px) {
-  .hero-buttons {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
+  /* On narrow screens the sky is cropped to its center,
+     so the glider and cloud sit behind the text — soften them */
+  .glider,
+  .cloud-near {
+    opacity: 0.35;
   }
 
-  .hero-buttons .btn {
-    padding: 8px 10px;
-    width: 100%;
-    max-width: 100px;
-    margin-right: 0;
+  .hero-hint {
+    display: none;
   }
 }

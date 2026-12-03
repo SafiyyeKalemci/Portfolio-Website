@@ -3,9 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Safiyye Kalemci</title>
+    <meta name="description" content="Safiyye Kalemci — Backend & AI engineer. Computer Engineering student at İstanbul Aydın University." />
+    <meta name="theme-color" content="#0F1A2E" />
+    <title>Safiyye Kalemci — Backend & AI Engineer</title>
+    <!-- Icons (files live in /public) -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Link preview (LinkedIn, WhatsApp, Slack, e-mail…) -->
+    <link rel="canonical" href="https://safiyyekalemci.github.io/Portfolio-Website/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Safiyye Kalemci" />
+    <meta property="og:title" content="Safiyye Kalemci — Backend & AI Engineer" />
+    <meta property="og:description" content="I build reliable backend systems and teach machines to see. Computer Engineering student at İstanbul Aydın University." />
+    <meta property="og:url" content="https://safiyyekalemci.github.io/Portfolio-Website/" />
+    <meta property="og:image" content="https://safiyyekalemci.github.io/Portfolio-Website/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Safiyye Kalemci, Backend & AI Engineer — a glider flying across a night sky" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
+    <script>
+      // Apply the saved theme before anything renders (night by default)
+      try {
+        var t = localStorage.getItem("theme");
+        document.documentElement.dataset.theme = t === "day" ? "day" : "night";
+      } catch (e) {
+        document.documentElement.dataset.theme = "night";
+      }
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

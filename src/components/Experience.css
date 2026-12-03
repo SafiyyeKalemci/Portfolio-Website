@@ -1,148 +1,176 @@
 .experience {
-  padding: 60px 10%;
-  background: #ffffff;
+  padding: 72px 0 40px;
 }
 
-.experience h2 {
-  text-align: center;
-  font-size: 34px;
-  margin-bottom: 50px;
-}
-
-.exp-timeline {
+.route {
   position: relative;
-  max-width: 900px;
-  margin: 0 auto;
+  max-width: 820px;
+  padding-left: 56px;
 }
 
-/* Her item kendi çizgi parçasını taşır, böylece dinamik uzunlukta
-   içerik olsa da çizgi bir sonraki noktaya kadar kesintisiz uzanır */
-.exp-item {
+/* ---------- Track ---------- */
+.route-track {
+  position: absolute;
+  left: 15px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background-image: linear-gradient(var(--border-strong) 50%, transparent 0);
+  background-size: 2px 10px;
+}
+
+.route-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--lantern);
+  transform-origin: top;
+}
+
+.route-plane {
+  position: absolute;
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid var(--lantern);
+  color: var(--lantern-text);
+  box-shadow: 0 0 20px rgba(246, 193, 119, 0.35);
+}
+
+/* Plane points down the route */
+.route-plane svg {
+  transform: rotate(180deg);
+}
+
+/* ---------- Waypoints ---------- */
+.route-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 44px;
+}
+
+.waypoint {
   position: relative;
-  padding-left: 50px;
-  padding-bottom: 32px;
 }
 
-.exp-item:last-child {
-  padding-bottom: 0;
+.waypoint-dot {
+  position: absolute;
+  left: -46px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--text-muted);
 }
 
-.exp-item::before {
+.waypoint-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.waypoint-date {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--lantern-text);
+}
+
+.waypoint-type {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+}
+
+.type-next {
+  border-color: var(--lantern-text);
+  color: var(--lantern-text);
+}
+
+.waypoint-title {
+  margin: 10px 0 4px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.waypoint-role {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-soft);
+}
+
+.waypoint-role a {
+  color: var(--lantern-text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.waypoint-points {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.waypoint-points li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 15px;
+  color: var(--text-soft);
+}
+
+.waypoint-points li::before {
   content: "";
   position: absolute;
-  left: 9px;
-  top: 26px;
-  bottom: -19px;
-  width: 2px;
-  background: #e2e2f5;
-}
-
-.exp-item:last-child::before {
-  display: none;
-}
-
-.exp-dot {
-  box-sizing: border-box;
-  position: absolute;
   left: 0;
-  top: 4px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #6657eb;
-  border: 4px solid #e0f2fe;
-  box-shadow: 0 0 0 2px #6657eb;
-  z-index: 1;
+  top: 0.75em;
+  width: 8px;
+  height: 1px;
+  background: var(--text-muted);
 }
 
-.exp-content {
-  background: #f8f9ff;
-  padding: 16px 22px;
-  border-radius: 12px;
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.07);
-  transition: all 0.3s ease;
+/* Destination: dashed card */
+.waypoint-next {
+  padding: 22px 24px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
 }
 
-.exp-content:hover {
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+.waypoint-next .waypoint-dot {
+  left: -46px;
+  top: 28px;
+  border-color: var(--lantern-text);
 }
 
-.exp-date {
-  font-size: 14px;
-  color: #6657eb;
-  font-weight: 600;
-}
-
-.exp-content h3 {
-  margin: 8px 0 0;
-  font-size: 19px;
-}
-
-.exp-role-inline {
-  font-size: 15px;
-  font-weight: 600;
-  color: #0284c7;
-  margin-left: 8px;
-}
-
-.exp-content ul {
-  margin: 10px 0 0;
-  padding-left: 18px;
-}
-
-.exp-content ul li {
-  font-size: 15px;
-  color: #444;
-  margin-bottom: 6px;
-  line-height: 1.35;
-}
-
-/* Mobil ve tablet */
-@media (max-width: 850px) {
-  .experience {
-    padding: 60px 5%;
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+  .route {
+    padding-left: 44px;
   }
 
-  .experience h2 {
-    font-size: 28px;
-    margin-bottom: 40px;
+  .route-track {
+    left: 9px;
   }
 
-  .exp-item {
-    padding-left: 35px;
-    padding-bottom: 35px;
+  .waypoint-dot,
+  .waypoint-next .waypoint-dot {
+    left: -40px;
   }
 
-  .exp-item::before {
-    left: 7px;
-  }
-
-  .exp-dot {
-    width: 16px;
-    height: 16px;
-    top: 4px;
-  }
-
-  .exp-content {
-    padding: 16px 18px;
-  }
-
-  .exp-content h3 {
-    font-size: 17px;
-  }
-
-  .exp-role-inline {
-    display: block;
-    margin-left: 0;
-    margin-top: 3px;
-    font-size: 13px;
-  }
-
-  .exp-content ul li {
-    font-size: 13px;
-  }
-
-  .exp-date {
-    font-size: 12px;
+  .waypoint-title {
+    font-size: 20px;
   }
 }

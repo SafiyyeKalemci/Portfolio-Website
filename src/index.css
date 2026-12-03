@@ -1,9 +1,212 @@
+/* ============================================================
+   Design tokens — "Night flight" theme
+   All colors, fonts and spacing live here. Components use
+   these variables instead of hard-coded values.
+   ============================================================ */
+:root {
+  /* Sky & surfaces */
+  --sky-deep: #0a1324;
+  --bg: #0f1a2e;
+  --bg-band: #0b1427;
+  --surface: #16233d;
+  --border: #24345a;
+  --border-strong: #3a4b75;
+
+  /* Text */
+  --text: #f4ede4;          /* cloud cream */
+  --text-soft: #c9d1e3;
+  --text-muted: #a9b4cc;
+
+  /* Accents */
+  --lantern: #f6c177;       /* primary accent */
+  --lantern-ink: #1a1408;   /* text on lantern */
+  --twilight: #a78bfa;      /* secondary accent */
+
+  /* Typography */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: 32px;
+  --radius: 18px;
+  --header-h: 76px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Theme-dependent details (night values; day overrides below) */
+  --lantern-text: #f6c177;    /* lantern used as a text colour */
+  --header-bg: rgba(10, 19, 36, 0.72);
+  --menu-bg: rgba(10, 19, 36, 0.96);
+  --row-hover: rgba(22, 35, 61, 0.6);
+  --spot: rgba(246, 193, 119, 0.09);
+  --chip-violet-bg: #3b2f73;
+  --chip-violet-text: #e6deff;
+  --chip-violet-border: #4c3f8f;
+  --chip-violet-soft: #cbbcff;
+  --footer-text: #a9b4cc;
+  --footer-shadow: #0b1427;
+  --grass-1: #1e2f52;
+  --grass-2: #2a3d66;
+
+  /* Hero sky */
+  --sky-top: #0a1324;
+  --sky-mid: #1b2a4e;
+  --sky-bottom: #3a3566;
+  --orb: #f4e3c3;          /* moon by night, sun by day */
+  --orb-glow: #f6c177;
+  --mist: #f4ede4;
+  --night-opacity: 1;      /* stars, constellation, fireflies */
+  --day-opacity: 0;        /* birds */
+  --bird: #3a4766;
+}
+
+/* ============================================================
+   Day theme — a soft morning sky
+   ============================================================ */
+[data-theme="day"] {
+  --sky-deep: #dbe9f5;
+  --bg: #f7f3ea;
+  --bg-band: #efe7d8;
+  --surface: #ffffff;
+  --border: #e3dac8;
+  --border-strong: #cbbda3;
+
+  --text: #1f2a44;
+  --text-soft: #3f4a63;
+  --text-muted: #525a70;
+
+  --lantern: #f2b35c;
+  --lantern-ink: #1a1408;
+  --lantern-text: #9a5410;
+  --twilight: #6d4fd1;
+
+  --header-bg: rgba(247, 243, 234, 0.8);
+  --menu-bg: rgba(247, 243, 234, 0.97);
+  --row-hover: rgba(242, 179, 92, 0.1);
+  --spot: rgba(242, 179, 92, 0.16);
+  --chip-violet-bg: #ece6ff;
+  --chip-violet-text: #4a32a8;
+  --chip-violet-border: #c9bcf5;
+  --chip-violet-soft: #5a40c0;
+  --footer-text: #3f4a63;
+  --footer-shadow: #efe7d8;
+  --grass-1: #9fbf8a;
+  --grass-2: #b7d39d;
+
+  --sky-top: #7fb8e6;
+  --sky-mid: #bfdcf0;
+  --sky-bottom: #f3e9d8;
+  --orb: #fff6df;
+  --orb-glow: #ffd27a;
+  --mist: #ffffff;
+  --night-opacity: 0;
+  --day-opacity: 1;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
 }
 
 body {
   margin: 0;
-  padding: 0;
-   
+  transition: background-color 0.6s var(--ease), color 0.6s var(--ease);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--lantern);
+  color: var(--lantern-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--lantern);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* Cursor-following lantern light for cards (see utils/spotlight.js) */
+.spotlight {
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    var(--spot),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+  pointer-events: none;
+}
+
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --gutter: 20px;
+  }
 }

@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Files shared in chat with Claude (not part of the site)
+Claude outputs/

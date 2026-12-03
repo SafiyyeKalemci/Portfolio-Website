@@ -1,93 +1,135 @@
 .contact {
-  padding: 60px 10% 5px 10%;
-  background: #ffffff;
+  position: relative;
+  margin-top: 60px;
+  background: var(--bg-band);
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.contact-inner {
+  padding-top: 120px;
+  padding-bottom: 80px;
   text-align: center;
 }
 
-.contact h2 {
-  font-size: 34px;
-  margin-bottom: 30px;
+.contact-command {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.contact-command span {
+  color: var(--lantern-text);
+}
+
+.contact-title {
+  margin: 16px auto 0;
+  max-width: 760px;
+  font-size: clamp(38px, 6vw, 60px);
+  line-height: 1.1;
+}
+
+.contact-title em {
+  color: var(--lantern-text);
 }
 
 .contact-text {
-  font-size: 18px;
-  color: #555;
-  margin-bottom: 40px;
+  margin: 20px auto 0;
+  max-width: 560px;
+  font-size: 17px;
+  color: var(--text-soft);
 }
 
-.contact-links {
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.contact-actions .btn-ghost {
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Paper plane takes off when the button is clicked */
+.plane-icon {
+  display: inline-flex;
+}
+
+.plane-btn.is-flying .plane-icon {
+  animation: takeoff 1.3s var(--ease) forwards;
+}
+
+@keyframes takeoff {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  45% { transform: translate(60px, -40px) rotate(-12deg); opacity: 1; }
+  70% { transform: translate(140px, -110px) rotate(-20deg); opacity: 0; }
+  71% { transform: translate(-30px, 0); opacity: 0; }
+  100% { transform: translate(0, 0); opacity: 1; }
+}
+
+.contact-social {
   display: flex;
   justify-content: center;
-  gap: 40px;
-  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 28px;
 }
 
-.contact-links a {
+.contact-social a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-height: 44px;
+  font-size: 15px;
+  color: var(--text-soft);
   text-decoration: none;
+  transition: color 0.3s var(--ease);
+}
+
+.contact-social a:hover {
+  color: var(--lantern-text);
+}
+
+/* ---------- Footer with grass ---------- */
+.footer {
   position: relative;
-  font-size: 18px;
-  font-weight: 600;
-  color: #7f5af0;
-  transition: 0.3s ease;
+  height: 150px;
 }
 
-.contact-icon {
-  font-size: 18px;
-}
-
-.email {
-  color: #ea4335;
-}
-
-.linkedin {
-  color: #0a66c2;
-}
-
-.github {
-  color: #181717;
-}
-.contact-links a::after {
-  content: "";
+.grass {
   position: absolute;
-  width: 0%;
-  height: 2.5px;
   left: 0;
-  bottom: -6px;
-  background: #7f5af0;
-  transition: 0.3s ease;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 140px;
 }
 
-.contact-links a:hover::after {
-  width: 100%;
+.blade {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: sway 5s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3deg); }
 }
 
 .copyright {
-  margin-top: 80px;
-  padding-top: 30px;
-  border-top: 1px solid #e5e7eb;
-  font-size: 14px;
-  color: #888;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  margin: 0;
   text-align: center;
-  opacity: 0.8;
-}
-
-@media (max-width: 768px) {
-  .contact h2 {
-    font-size: 28px;
-  }
-
-  .contact-text {
-    font-size: 16px;
-  }
-
-  .contact-links a {
-    font-size: 16px;
-  }
-
-  .copyright {
-    font-size: 12px;
-  }
+  font-size: 13px;
+  color: var(--footer-text);
+  text-shadow: 0 1px 8px var(--footer-shadow), 0 0 2px var(--footer-shadow);
 }

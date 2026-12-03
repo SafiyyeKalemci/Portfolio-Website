@@ -1,100 +1,121 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Skills.css";
 
-function SkillBar({ name, level, color }) {
-  return (
-    <div className="skill">
-      <div className="skill-info">
-        <span>{name}</span>
-        <span>{level}%</span>
-      </div>
-      <div className="skill-bar">
-        <div
-          className="skill-fill"
-          style={{
-            width: `${level}%`,
-            background: `linear-gradient(90deg, ${color}, ${color}cc)`,
-          }}
-        ></div>
-      </div>
-    </div>
-  );
-}
+// "usedIn" links each skill to real work, so the list is backed by evidence
+const groups = [
+  {
+    title: "Languages",
+    skills: [
+      { name: "Java", usedIn: ["HyperCrypt", "Hospital Management System", "Snake Game"] },
+      { name: "C#", usedIn: ["User Management Panel", "FUCHS internship"] },
+      { name: "Python", usedIn: ["TEKNOFEST AI in Aviation"] },
+      { name: "C++", usedIn: ["RoketSIM"] },
+      { name: "SQL", usedIn: ["User Management Panel", "Hospital Management System", "MovieReview"] },
+      { name: "JavaScript", usedIn: ["HyperCrypt", "Hospital Management System", "IAU internship"] },
+      { name: "PHP", usedIn: ["MovieReview", "IAU internship"] },
+      { name: "HTML / CSS", usedIn: ["HyperCrypt", "Hospital Management System", "IAU internships"] },
+    ],
+  },
+  {
+    title: "Backend and frameworks",
+    skills: [
+      { name: "Spring Boot", usedIn: ["HyperCrypt", "Hospital Management System"] },
+      { name: "Spring Data JPA", usedIn: ["Hospital Management System"] },
+      { name: "ASP.NET Core MVC", usedIn: ["User Management Panel", "FUCHS internship"] },
+      { name: "Entity Framework Core", usedIn: ["User Management Panel"] },
+      { name: "FastAPI", usedIn: ["TEKNOFEST AI in Aviation"] },
+      { name: "React", usedIn: ["This website"] },
+    ],
+  },
+  {
+    title: "AI and computer vision",
+    skills: [
+      { name: "DINOv2", usedIn: ["TEKNOFEST AI in Aviation"] },
+      { name: "LightGlue", usedIn: ["TEKNOFEST AI in Aviation"] },
+      { name: "ALIKED", usedIn: ["TEKNOFEST AI in Aviation"] },
+      { name: "XoFTR / LoFTR", usedIn: ["TEKNOFEST AI in Aviation"] },
+      { name: "Feature matching", usedIn: ["TEKNOFEST AI in Aviation"] },
+    ],
+  },
+  {
+    title: "Databases and tools",
+    skills: [
+      { name: "MySQL", usedIn: ["Hospital Management System", "MovieReview"] },
+      { name: "SQL Server", usedIn: ["User Management Panel"] },
+      { name: "Docker", usedIn: ["HyperCrypt"] },
+      { name: "Git / GitHub" },
+      { name: "Maven", usedIn: ["HyperCrypt"] },
+      { name: "JUnit 5", usedIn: ["HyperCrypt"] },
+      { name: "pytest" },
+      { name: "Swagger", usedIn: ["User Management Panel"] },
+      { name: "Power Automate", usedIn: ["FUCHS internship"] },
+    ],
+  },
+  {
+    title: "Concepts",
+    wide: true,
+    skills: [
+      { name: "OOP" },
+      { name: "RESTful services" },
+      { name: "MVC" },
+      { name: "DTO pattern" },
+      { name: "Role-based authentication" },
+      { name: "Unit testing" },
+    ],
+  },
+];
 
-function ListItem({ name }) {
-  return (
-    <div className="list-item">
-      <span className="check">✓</span>
-      <span>{name}</span>
-    </div>
-  );
-}
-
-function LanguageItem({ name, level }) {
-  return (
-    <div className="language-item">
-      <span>{name}</span>
-      <span className="language-badge">{level}</span>
-    </div>
-  );
-}
+const HINT = "Hover or tap a skill to see where I used it.";
 
 function Skills() {
+  const [active, setActive] = useState(null);
+
+  const caption = active
+    ? active.usedIn
+      ? `${active.name} → ${active.usedIn.join(" · ")}`
+      : `${active.name} → used across my projects`
+    : HINT;
+
   return (
     <section id="skills" className="skills">
-      <h2>Skills</h2>
+      <div className="container">
+        <p className="section-eyebrow">04 / stack</p>
+        <h2 className="section-title">
+          What I work with<span className="accent">.</span>
+        </h2>
 
-      {/* Backend */}
-      <div className="skills-container" data-aos="fade-up">
-        <div className="skills-card backend">
-          <h3>⚙️Backend</h3>
-          <SkillBar name="Java" level={85} color="#7f5af0" />
-          <SkillBar name="Spring Boot" level={75} color="#7f5af0" />
-          <SkillBar name="PHP" level={70} color="#7f5af0" />
-          <SkillBar name="REST API" level={75} color="#7f5af0" />
-          <SkillBar name="C#" level={60} color="#7f5af0" />
-          <SkillBar name="ASP.NET Core MVC" level={60} color="#7f5af0" />
-        </div>
+        <p className={`skills-caption ${active ? "is-active" : ""}`} aria-live="polite">
+          <span className="skills-caption-prompt" aria-hidden="true">&gt;</span> {caption}
+        </p>
 
-        {/* Frontend */}
-        <div className="skills-card frontend">
-          <h3>🖥️Frontend</h3>
-          <SkillBar name="JavaScript" level={70} color="#3b82f6" />
-          <SkillBar name="HTML/CSS" level={85} color="#3b82f6" />
-          <SkillBar name="React" level={60} color="#3b82f6" />
-        </div>
-
-        {/* Database Technologies */}
-        <div className="skills-card databases">
-          <h3>🗃️Database Technologies</h3>
-          <SkillBar name="MySQL" level={80} color="#10b981" />
-          <SkillBar name="MSSQL" level={60} color="#10b981" />
-        </div>
-
-        {/* Tools & Platforms */}
-        <div className="skills-card tools">
-          <h3>🛠️Tools & Platforms</h3>
-          <ListItem name="Git" />
-          <ListItem name="VSCode" />
-          <ListItem name="Maven" />
-          <ListItem name="Eclipse" />
-          <ListItem name="Power Automate" />
-        </div>
-
-        {/* Professional Skills */}
-        <div className="skills-card professions">
-          <h3>⭐Professional Skills</h3>
-          <ListItem name="Problem Solving" />
-          <ListItem name="OOP Principles" />
-          <ListItem name="Teamwork" />
-        </div>
-
-        {/* Languages */}
-        <div className="skills-card languages">
-          <h3>🌍Languages</h3>
-          <LanguageItem name="Turkish" level="Native" />
-          <LanguageItem name="English" level="Professional" />
-          <LanguageItem name="Italian" level="Beginner" />
+        <div className="skills-grid" onMouseLeave={() => setActive(null)}>
+          {groups.map((g) => (
+            <div
+              key={g.title}
+              className={`skills-group ${g.wide ? "is-wide" : ""}`}
+              data-aos="fade-up"
+            >
+              <h3>{g.title}</h3>
+              <ul className="skills-list">
+                {g.skills.map((s) => (
+                  <li key={s.name}>
+                    <button
+                      type="button"
+                      className={`skill-chip ${active?.name === s.name ? "is-active" : ""} ${
+                        s.usedIn ? "" : "is-plain"
+                      }`}
+                      onMouseEnter={() => setActive(s)}
+                      onFocus={() => setActive(s)}
+                      onClick={() => setActive(s)}
+                      onBlur={() => setActive(null)}
+                    >
+                      {s.name}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
     </section>

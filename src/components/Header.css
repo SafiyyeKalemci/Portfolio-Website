@@ -1,74 +1,158 @@
 .header {
-  position: sticky;
+  position: fixed;
   top: 0;
-  width: 100%;
-  background-color: #ffffff;
+  left: 0;
+  right: 0;
   z-index: 1000;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.4s var(--ease), border-color 0.4s var(--ease),
+    backdrop-filter 0.4s var(--ease);
+}
+
+.header.scrolled {
+  background-color: var(--header-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: var(--border);
 }
 
 .header-container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 12px 40px;
+  width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.logo a {
-  font-size: 22px;
+.logo {
+  font-family: var(--font-display);
+  font-size: 26px;
   font-weight: 600;
   text-decoration: none;
-  letter-spacing: 0.5px;
-  color: #111;
-  transition: color 0.3s ease;
+  color: var(--text);
 }
-.logo a:hover {
-  color: #5594db;
+
+.logo span {
+  color: var(--lantern-text);
 }
+
+.nav {
+  display: flex;
+  gap: 32px;
+  margin-left: auto;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 28px;
+}
+
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--lantern-text);
+  cursor: pointer;
+  transition: transform 0.4s var(--ease), border-color 0.3s var(--ease);
+}
+
+.theme-toggle:hover {
+  transform: rotate(20deg);
+  border-color: var(--lantern);
+}
+
 .nav a {
-  margin-left: 30px;
+  position: relative;
   text-decoration: none;
-  font-size: 18px;
+  font-size: 15px;
   font-weight: 500;
-  color: #333;
-  transition: color 0.3s ease;
+  color: var(--text-soft);
+  padding: 6px 0;
+  transition: color 0.3s var(--ease);
+}
+
+/* Underline that draws in from the left on hover */
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--lantern);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
 }
 
 .nav a:hover {
-  color: #5594db;
+  color: var(--text);
 }
 
+.nav a:hover::after {
+  transform: scaleX(1);
+}
+
+/* Mobile menu button */
 .hamburger {
   display: none;
   flex-direction: column;
-  cursor: pointer;
+  justify-content: center;
   gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 
 .hamburger span {
-  width: 25px;
-  height: 3px;
-  background-color: #111;
-  transition: 0.3s;
+  height: 2px;
+  background-color: var(--text);
+  border-radius: 2px;
+  transition: transform 0.3s var(--ease), opacity 0.3s var(--ease);
 }
+
+.hamburger.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
 @media (max-width: 768px) {
   .hamburger {
     display: flex;
   }
 
+  .header-actions {
+    margin-left: auto;
+  }
+
   .nav {
     position: absolute;
-    top: 70px;
+    top: var(--header-h);
+    left: 0;
     right: 0;
-    width: 100%;
-    background: white;
     flex-direction: column;
     align-items: center;
+    gap: 8px;
+    padding: 16px 0 24px;
+    background: var(--menu-bg);
+    border-bottom: 1px solid var(--border);
     display: none;
-    padding: 20px 0;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
   }
 
   .nav.open {
@@ -76,11 +160,7 @@
   }
 
   .nav a {
-    margin: 12px 0;
     font-size: 18px;
-  }
-
-  .logo a {
-    font-size: 20px;
+    padding: 10px 0;
   }
 }
