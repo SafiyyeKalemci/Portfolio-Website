@@ -6,7 +6,7 @@ import Glider3D, { canUse3D } from "./Glider3D";
 const COMMAND = "whoami";
 
 // Types the terminal command one letter at a time
-function useTyping(text, speed = 110, startDelay = 500) {
+function useTyping(text, speed = 60, startDelay = 150) {
   const reduceMotion =
     typeof window !== "undefined" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -59,7 +59,8 @@ function Hero({ theme = "night" }) {
   const heroRef = useRef(null);
   useHeroProgress(heroRef);
   const typed = useTyping(COMMAND);
-  const done = typed === COMMAND;
+  // Reveal the text halfway through typing instead of waiting for the end
+  const done = typed.length >= Math.ceil(COMMAND.length / 2);
   const [use3D] = useState(canUse3D);
   const [glider3DReady, setGlider3DReady] = useState(false);
   const handleReady = useCallback(() => setGlider3DReady(true), []);
